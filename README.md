@@ -178,4 +178,4 @@ The first prints the recorded label set and F-score; the second confirms the lab
 
 ## 📄 License
 
-[GPL-3.0](LICENSE). The `LICENSE` file is the unmodified GNU General Public License, version 3, dated 29 June 2007. No per-file copyright notices or author line accompany the source or the model artifacts, so the repository states the license but not the copyright holder. Redistribution and derivative works are governed by GPL-3.0, including its source-availability terms for the covered work.
+[GPL-3.0](LICENSE). The `LICENSE` file is the unmodified GNU General Public License, version 3, dated 29 June 2007. It carries no added copyright line, and `model/meta.json` leaves `author`, `email` and `url` empty, so the repository states the license but not the copyright holder. Redistribution and derivative works are governed by GPL-3.0, including its source-availability terms for the covered work.
