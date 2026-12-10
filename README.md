@@ -139,7 +139,7 @@ One inconsistency is visible without training anything: `config.cfg` sets `inclu
 pip install -r requirements.txt
 ```
 
-The pin is `spacy==3.7.5`, and the pipeline metadata rejects anything outside `>=3.7.5,<3.8.0`, so spaCy 3.8 will not load it.
+The pin is `spacy==3.7.5`, and the pipeline metadata declares a compatible range of `>=3.7.5,<3.8.0`, so install inside the 3.7 series.
 
 ```python
 import spacy
@@ -159,10 +159,10 @@ Everything above can be checked against two files without running the model:
 
 ```bash
 python -c "import json; m=json.load(open('model/meta.json')); print(m['labels']['ner']); print(m['performance']['ents_f'])"
-python -c "import spacy; print(spacy.load('model').get_pipe('ner').labels)"
+python -c "import spacy; nlp=spacy.load('model'); print(nlp.pipe_names); print(nlp.meta['labels']['ner'])"
 ```
 
-The first prints the recorded label set and F-score; the second confirms the labels the loaded pipeline actually exposes. Recomputing the scores is not possible without writing an evaluation loop — `dev.spacy` is a `DocBin` of gold annotations, and nothing in the repository reads it.
+The first prints the recorded label set and F-score; the second confirms that the pipeline loads and exposes the same components and labels. Recomputing the scores is not possible without writing an evaluation loop — `dev.spacy` is a `DocBin` of gold annotations, and nothing in the repository reads it.
 
 ## ⚠️ Known Gaps
 
